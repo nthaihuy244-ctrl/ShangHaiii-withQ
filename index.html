@@ -1318,7 +1318,7 @@ const P = {
   cruise:    {vn:"Du thuyền sông Hoàng Phố (bến Đông Phương Minh Châu)", en:"Huangpu River Cruise – Oriental Pearl Pier", zh:"东方明珠游船码头", c:[31.2418,121.4955], city:"sh"},
   yugarden:  {vn:"Dự Viên", en:"Yu Garden", zh:"豫园", c:[31.2273,121.4920], city:"sh"},
   citygod:   {vn:"Miếu Thành Hoàng & phố cổ Dự Viên", en:"City God Temple & Yuyuan Bazaar", zh:"上海城隍庙", c:[31.2279,121.4882], city:"sh"},
-  xmas:      {vn:"Chợ Giáng sinh kiểu Đức – Bến Thượng Hải", en:"Christkindlmarkt on the Bund (Rockbund, Shanghai)", zh:"外滩源圣诞市集", addr:"上海市黄浦区北京东路99号 · 圆明园路步行街（北京东路与南苏州路之间）", c:[31.2428,121.4858], city:"sh"},
+  xmas:      {vn:"Chợ Giáng sinh kiểu Đức – Bến Thượng Hải", en:"Christkindlmarkt on the Bund (Rockbund, Shanghai)", zh:"外滩源圣诞市集", q:"益丰·外滩源", addr:"上海市黄浦区北京东路99号 · 圆明园路步行街（北京东路与南苏州路之间）", c:[31.2428,121.4858], city:"sh"},
   bund:      {vn:"Bến Thượng Hải", en:"The Bund", zh:"外滩", c:[31.2400,121.4868], city:"sh"},
   disney:    {vn:"Shanghai Disneyland", en:"Shanghai Disneyland Park", zh:"上海迪士尼乐园", c:[31.1440,121.6575], city:"sh"},
   hongqiao:  {vn:"Ga Hồng Kiều (tàu cao tốc)", en:"Shanghai Hongqiao Railway Station", zh:"上海虹桥站", c:[31.1946,121.3197], city:"sh"},
@@ -1650,7 +1650,7 @@ function wgs2gcj(lat,lng){const a=6378245,ee=0.00669342162296594323,PI=Math.PI;
 for(const k in P){P[k].g=wgs2gcj(P[k].c[0],P[k].c[1])}
 
 const CITY={sh:"310000",hz:"330100"};
-const amapSearch=k=>`https://uri.amap.com/search?keyword=${encodeURIComponent(P[k].zh)}&city=${CITY[P[k].city]}&src=huyquynh.trip&callnative=1`;
+const amapSearch=k=>`https://uri.amap.com/search?keyword=${encodeURIComponent(P[k].q||P[k].zh)}&city=${CITY[P[k].city]}&src=huyquynh.trip&callnative=1`;
 const amapMarker=k=>`https://uri.amap.com/marker?position=${P[k].g[1].toFixed(6)},${P[k].g[0].toFixed(6)}&name=${encodeURIComponent(P[k].zh)}&src=huyquynh.trip&coordinate=gaode&callnative=1`;
 function amapNav(from,to,mode){const f=from?P[from]:null,t=P[to];
  return `https://uri.amap.com/navigation?${f?`from=${f.g[1].toFixed(6)},${f.g[0].toFixed(6)},${encodeURIComponent(f.zh)}&`:""}to=${t.g[1].toFixed(6)},${t.g[0].toFixed(6)},${encodeURIComponent(t.zh)}&mode=${mode}&policy=1&src=huyquynh.trip&coordinate=gaode&callnative=1`}
