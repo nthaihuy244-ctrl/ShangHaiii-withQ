@@ -1639,7 +1639,7 @@ const RT={"car|31.1443,121.8053>31.2131,121.4797":[44.26,34,[[31.1443,121.8053],
 <script>/* Điện thoại bật "Trang web cho máy tính" => viewport ~980px làm mất giao diện mobile. Nhận diện bằng màn hình cảm ứng nhỏ rồi ép dùng CSS mobile. */
 window.PH=(function(){try{return matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<=700&&innerWidth>760}catch(e){return false}})();
 if(PH){try{const mv=document.querySelector('meta[name=viewport]');if(mv)mv.setAttribute("content","width="+Math.min(screen.width,screen.height)+", initial-scale=1, viewport-fit=cover");
-for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs){if(r.type===4&&/max-width/.test(r.media.mediaText)&&!/print/.test(r.media.mediaText))r.media.mediaText="all"}}}catch(e){}}
+for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs){if(r.type===4&&/max-width/.test(r.media.mediaText)&&!/print/.test(r.media.mediaText))r.media.mediaText="all"}}document.documentElement.style.zoom=String(innerWidth/Math.min(screen.width,screen.height))}catch(e){}}
 </script>
 <script>
 /* ===== helpers ===== */
